@@ -1,0 +1,244 @@
+{
+  "case_id": "CASE_2024_003",
+  "case_name": "未办理登记但长期共同生活并生育彩礼返还案例",
+  "description": "男方向女方给付彩礼20万元，后按习俗举办婚礼并形成共同生活，期间生育子女；双方虽未登记结婚，但共同生活持续数年后分手，男方起诉请求返还彩礼。",
+  "metadata": {
+    "created_at": "2024-03-23T10:40:00Z",
+    "schema_version": "1.0.0",
+    "source_document": "某市某区人民法院民事判决书（2024）XX民初XXXX号",
+    "jurisdiction": "中国大陆"
+  },
+  "basic_facts": {
+    "is_bride_price": true,
+    "payment_amount": 200000,
+    "payment_amount_level": "高",
+    "payment_stage": "订婚前后",
+    "marriage_registered": false,
+    "cohabitation_exists": true,
+    "cohabitation_duration": "长",
+    "cohabitation_days": 1500,
+    "pregnancy": true,
+    "childbirth": true,
+    "engagement": true,
+    "wedding_held": true,
+    "separation": true,
+    "breakup_stage": "长期共同生活并形成家庭后",
+    "litigation_started": true,
+    "life_difficulty_claimed": false,
+    "life_difficulty_supported": false,
+    "obvious_fault": false,
+    "fraud_like_behavior": false,
+    "special_property_form": null
+  },
+  "relationship_sequence": {
+    "events": [
+      {
+        "event_id": "EVT001",
+        "event_type": "给付彩礼",
+        "timestamp": "2018-01-15",
+        "description": "男方给付彩礼现金20万元",
+        "attributes": {
+          "payment_amount": 200000,
+          "payment_method": "现金",
+          "receipt": true
+        }
+      },
+      {
+        "event_id": "EVT002",
+        "event_type": "举办婚礼",
+        "timestamp": "2018-02-20",
+        "description": "双方按习俗举办婚礼",
+        "attributes": {
+          "location": "某市某区",
+          "witnesses": []
+        }
+      },
+      {
+        "event_id": "EVT003",
+        "event_type": "开始共同生活",
+        "timestamp": "2018-02-21",
+        "description": "双方开始共同居住生活",
+        "attributes": {
+          "location": "共同居住地",
+          "living_arrangement": "共同生活"
+        }
+      },
+      {
+        "event_id": "EVT004",
+        "event_type": "生育",
+        "timestamp": "2019-06-01",
+        "description": "共同生活期间生育子女",
+        "attributes": {
+          "child_count": 1
+        }
+      },
+      {
+        "event_id": "EVT005",
+        "event_type": "分居",
+        "timestamp": "2022-03-15",
+        "description": "因家庭琐事分手，关系破裂并进入分居/不再共同生活",
+        "attributes": {
+          "reason": "家庭琐事",
+          "initiator": "双方"
+        }
+      },
+      {
+        "event_id": "EVT006",
+        "event_type": "起诉",
+        "timestamp": "2022-06-01",
+        "description": "男方向法院提起诉讼，要求返还彩礼",
+        "attributes": {
+          "court": "某市某区人民法院",
+          "case_no": "(2022)XX民初XXXX号"
+        }
+      }
+    ],
+    "states": [
+      {
+        "state_id": "STATE001",
+        "state_type": "一般交往阶段",
+        "start_time": "2017-12-01",
+        "end_time": "2018-01-14",
+        "duration_days": 45,
+        "characteristics": {
+          "relationship_quality": "良好",
+          "commitment_level": "一般"
+        }
+      },
+      {
+        "state_id": "STATE002",
+        "state_type": "婚约形成阶段",
+        "start_time": "2018-01-15",
+        "end_time": "2018-02-19",
+        "duration_days": 36,
+        "characteristics": {
+          "relationship_quality": "良好",
+          "commitment_level": "高"
+        }
+      },
+      {
+        "state_id": "STATE003",
+        "state_type": "婚姻启动阶段",
+        "start_time": "2018-02-20",
+        "end_time": "2018-02-21",
+        "duration_days": 2,
+        "characteristics": {
+          "legal_status": "未登记但已举行婚礼",
+          "registration_completed": false
+        }
+      },
+      {
+        "state_id": "STATE004",
+        "state_type": "共同生活阶段",
+        "start_time": "2018-02-21",
+        "end_time": "2018-12-31",
+        "duration_days": 315,
+        "characteristics": {
+          "cohabitation_duration": "长",
+          "relationship_quality": "良好",
+          "has_children": false
+        }
+      },
+      {
+        "state_id": "STATE005",
+        "state_type": "婚育实现阶段",
+        "start_time": "2019-01-01",
+        "end_time": "2022-03-14",
+        "duration_days": 1189,
+        "characteristics": {
+          "cohabitation_duration": "长",
+          "has_children": true,
+          "relationship_quality": "良好"
+        }
+      },
+      {
+        "state_id": "STATE006",
+        "state_type": "关系破裂阶段",
+        "start_time": "2022-03-15",
+        "end_time": "2022-05-31",
+        "duration_days": 78,
+        "characteristics": {
+          "separation_reason": "家庭琐事",
+          "reconciliation_attempted": false
+        }
+      },
+      {
+        "state_id": "STATE007",
+        "state_type": "纠纷诉讼阶段",
+        "start_time": "2022-06-01",
+        "end_time": null,
+        "duration_days": null,
+        "characteristics": {
+          "legal_proceedings": true,
+          "dispute_type": "彩礼返还"
+        }
+      }
+    ]
+  },
+  "rule_execution": {
+    "entry_judgment": {
+      "is_bride_price_check": {
+        "condition": "is_bride_price = true",
+        "result": true,
+        "message": "涉案给付构成彩礼"
+      },
+      "legal_entry_check": {
+        "condition": "marriage_registered = false",
+        "result": true,
+        "message": "符合法定返还情形：未办理结婚登记"
+      },
+      "entry_result": {
+        "passed": true,
+        "message": "进入彩礼返还规则第二层判断"
+      }
+    },
+    "sequence_evaluation": {
+      "marriage_goal_level": "M3",
+      "score_components": {
+        "registration_score": 0,
+        "cohabitation_score": 9,
+        "child_score": 9,
+        "duration_score": 8,
+        "total_score": 26
+      },
+      "explanation": "本案中虽未办理结婚登记，但双方按习俗举办婚礼并长期共同生活，期间生育子女，形成稳定家庭共同体；婚姻目的实现程度应评价为 M3。",
+      "evaluation_rules_applied": [
+        {
+          "rule_id": "SEQ_RULE_004",
+          "name": "长期共同生活并生育评价规则",
+          "condition": "cohabitation_duration='长' AND childbirth=true",
+          "result": "M3（婚姻目的高度实现）"
+        }
+      ]
+    },
+    "base_mapping": {
+      "input_level": "M3",
+      "output_level": "L0",
+      "mapping_rule": "M3 → L0（不予返还）",
+      "explanation": "根据基础映射规则，婚姻目的高度实现（M3）对应不予返还（L0）",
+      "typical_return_range": {
+        "min_percent": 0,
+        "max_percent": 10
+      }
+    },
+    "correction_application": {
+      "corrections_applied": [],
+      "adjustments": [],
+      "final_output_level": "L0",
+      "explanation": "本案中不存在明显过错、骗婚行为或特殊财物形式，无需应用修正规则。"
+    },
+    "final_result": {
+      "return_level": "L0",
+      "description": "不予返还",
+      "recommended_return_range": "0%-10%",
+      "explanation": "综合考虑本案虽未登记但长期共同生活并生育子女，婚姻目的高度实现，建议返还比例为0%-10%。",
+      "comparison_with_actual_judgment": {
+        "actual_return_percent": 0,
+        "actual_return_level": "L0",
+        "match_status": "一致",
+        "notes": "法院判决驳回返还彩礼请求（0%），与模型输出层级一致。"
+      }
+    }
+  }
+}
+

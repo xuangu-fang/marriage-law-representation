@@ -1,0 +1,221 @@
+{
+  "case_id": "CASE_2024_001",
+  "case_name": "已登记但短期共同生活的彩礼返还案例",
+  "description": "男方与女方经人介绍相识，订婚时给付彩礼20万元，随后登记结婚，但共同生活仅16天后即分居，男方起诉要求返还彩礼。",
+  "metadata": {
+    "created_at": "2024-03-23T10:30:00Z",
+    "schema_version": "1.0.0",
+    "source_document": "某市某区人民法院民事判决书（2024）XX民初XXXX号",
+    "jurisdiction": "中国大陆"
+  },
+  "basic_facts": {
+    "is_bride_price": true,
+    "payment_amount": 200000,
+    "payment_amount_level": "高",
+    "payment_stage": "登记前",
+    "marriage_registered": true,
+    "cohabitation_exists": true,
+    "cohabitation_duration": "短",
+    "cohabitation_days": 16,
+    "pregnancy": false,
+    "childbirth": false,
+    "engagement": true,
+    "wedding_held": false,
+    "separation": true,
+    "breakup_stage": "共同生活阶段",
+    "litigation_started": true,
+    "life_difficulty_claimed": false,
+    "life_difficulty_supported": false,
+    "obvious_fault": false,
+    "fraud_like_behavior": false,
+    "special_property_form": null
+  },
+  "relationship_sequence": {
+    "events": [
+      {
+        "event_id": "EVT001",
+        "event_type": "订婚",
+        "timestamp": "2024-01-15",
+        "description": "双方家长见面，确定婚约关系",
+        "attributes": {
+          "location": "女方家中",
+          "witnesses": ["双方父母", "介绍人"]
+        }
+      },
+      {
+        "event_id": "EVT002",
+        "event_type": "给付彩礼",
+        "timestamp": "2024-01-20",
+        "description": "男方给付彩礼现金20万元",
+        "attributes": {
+          "payment_amount": 200000,
+          "payment_method": "现金",
+          "receipt": true
+        }
+      },
+      {
+        "event_id": "EVT003",
+        "event_type": "登记结婚",
+        "timestamp": "2024-02-10",
+        "description": "双方在民政局办理结婚登记",
+        "attributes": {
+          "location": "某区民政局",
+          "marriage_certificate_no": "XXXXXX"
+        }
+      },
+      {
+        "event_id": "EVT004",
+        "event_type": "开始共同生活",
+        "timestamp": "2024-02-12",
+        "description": "双方开始共同居住生活",
+        "attributes": {
+          "location": "男方父母家",
+          "living_arrangement": "与男方父母同住"
+        }
+      },
+      {
+        "event_id": "EVT005",
+        "event_type": "分居",
+        "timestamp": "2024-02-28",
+        "description": "因性格不合发生争吵，女方搬回娘家居住",
+        "attributes": {
+          "reason": "性格不合、家庭矛盾",
+          "initiator": "女方"
+        }
+      },
+      {
+        "event_id": "EVT006",
+        "event_type": "起诉",
+        "timestamp": "2024-03-10",
+        "description": "男方向法院提起诉讼，要求返还彩礼",
+        "attributes": {
+          "court": "某市某区人民法院",
+          "case_no": "(2024)XX民初XXXX号"
+        }
+      }
+    ],
+    "states": [
+      {
+        "state_id": "STATE001",
+        "state_type": "婚约形成阶段",
+        "start_time": "2024-01-15",
+        "end_time": "2024-02-09",
+        "duration_days": 26,
+        "characteristics": {
+          "relationship_quality": "良好",
+          "commitment_level": "高"
+        }
+      },
+      {
+        "state_id": "STATE002",
+        "state_type": "婚姻启动阶段",
+        "start_time": "2024-02-10",
+        "end_time": "2024-02-11",
+        "duration_days": 2,
+        "characteristics": {
+          "legal_status": "已婚",
+          "registration_completed": true
+        }
+      },
+      {
+        "state_id": "STATE003",
+        "state_type": "共同生活阶段",
+        "start_time": "2024-02-12",
+        "end_time": "2024-02-27",
+        "duration_days": 16,
+        "characteristics": {
+          "cohabitation_duration": "短",
+          "relationship_quality": "紧张",
+          "has_children": false
+        }
+      },
+      {
+        "state_id": "STATE004",
+        "state_type": "关系破裂阶段",
+        "start_time": "2024-02-28",
+        "end_time": "2024-03-09",
+        "duration_days": 11,
+        "characteristics": {
+          "separation_reason": "性格不合",
+          "reconciliation_attempted": false
+        }
+      },
+      {
+        "state_id": "STATE005",
+        "state_type": "纠纷诉讼阶段",
+        "start_time": "2024-03-10",
+        "end_time": null,
+        "duration_days": null,
+        "characteristics": {
+          "legal_proceedings": true,
+          "dispute_type": "彩礼返还"
+        }
+      }
+    ]
+  },
+  "rule_execution": {
+    "entry_judgment": {
+      "is_bride_price_check": {
+        "condition": "is_bride_price = true",
+        "result": true,
+        "message": "涉案给付构成彩礼"
+      },
+      "legal_entry_check": {
+        "condition": "marriage_registered = true AND cohabitation_exists = true AND life_difficulty_supported = false",
+        "result": true,
+        "message": "符合法定返还情形：已登记但未形成稳定共同生活"
+      },
+      "entry_result": {
+        "passed": true,
+        "message": "进入彩礼返还规则第二层判断"
+      }
+    },
+    "sequence_evaluation": {
+      "marriage_goal_level": "M1",
+      "score_components": {
+        "registration_score": 8,
+        "cohabitation_score": 3,
+        "child_score": 0,
+        "duration_score": 2,
+        "total_score": 13
+      },
+      "explanation": "本案中，双方已办理结婚登记（登记得分8分），但共同生活时间极短仅16天（共同生活得分3分），未形成稳定家庭共同体，未生育子女（生育得分0分），婚姻目的实现程度较低。",
+      "evaluation_rules_applied": [
+        {
+          "rule_id": "SEQ_RULE_003",
+          "name": "已登记但短期共同生活评价规则",
+          "condition": "marriage_registered=true AND cohabitation_duration='短'",
+          "result": "M1（低度实现）"
+        }
+      ]
+    },
+    "base_mapping": {
+      "input_level": "M1",
+      "output_level": "L2",
+      "mapping_rule": "M1 → L2（部分返还）",
+      "explanation": "根据基础映射规则，婚姻目的低度实现（M1）对应部分返还（L2）",
+      "typical_return_range": {
+        "min_percent": 30,
+        "max_percent": 50
+      }
+    },
+    "correction_application": {
+      "corrections_applied": [],
+      "adjustments": [],
+      "final_output_level": "L2",
+      "explanation": "本案中不存在明显过错、骗婚行为或特殊财物形式，无需应用修正规则。"
+    },
+    "final_result": {
+      "return_level": "L2",
+      "description": "部分返还",
+      "recommended_return_range": "30%-50%",
+      "explanation": "综合考虑本案已登记结婚但共同生活时间极短（16天），未形成稳定家庭共同体，婚姻目的实现程度较低，建议返还比例为30%-50%。",
+      "comparison_with_actual_judgment": {
+        "actual_return_percent": 40,
+        "actual_return_level": "L2",
+        "match_status": "一致",
+        "notes": "法院判决返还彩礼8万元（40%），与模型输出建议范围一致。"
+      }
+    }
+  }
+}

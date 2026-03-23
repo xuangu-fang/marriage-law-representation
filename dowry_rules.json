@@ -1,0 +1,364 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://legal-ai.org/schemas/dowry_rules.json",
+  "title": "彩礼返还判断规则定义",
+  "description": "彩礼返还判断的分层规则定义，包括规则进入判断、关系序列评价、基础映射和修正规则。",
+  "type": "object",
+  "required": ["rule_id", "rule_set_name", "version", "rule_layers"],
+  "properties": {
+    "rule_id": {
+      "type": "string",
+      "description": "规则集唯一标识符"
+    },
+    "rule_set_name": {
+      "type": "string",
+      "description": "规则集名称",
+      "default": "彩礼返还判断规则集"
+    },
+    "version": {
+      "type": "string",
+      "description": "规则版本",
+      "default": "1.0.0"
+    },
+    "description": {
+      "type": "string",
+      "description": "规则集描述"
+    },
+    "rule_layers": {
+      "type": "object",
+      "description": "分层规则定义",
+      "required": ["entry_rules", "sequence_evaluation_rules", "mapping_rules", "correction_rules"],
+      "properties": {
+        "entry_rules": {
+          "type": "array",
+          "description": "规则进入判断规则",
+          "items": {
+            "type": "object",
+            "required": ["rule_id", "condition", "action"],
+            "properties": {
+              "rule_id": {
+                "type": "string",
+                "description": "规则ID"
+              },
+              "name": {
+                "type": "string",
+                "description": "规则名称"
+              },
+              "condition": {
+                "type": "object",
+                "description": "规则条件",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "description": "条件字段名"
+                  },
+                  "operator": {
+                    "type": "string",
+                    "description": "比较运算符",
+                    "enum": ["equals", "not_equals", "exists", "not_exists", "greater_than", "less_than"]
+                  },
+                  "value": {
+                    "type": ["string", "number", "boolean"],
+                    "description": "比较值"
+                  }
+                }
+              },
+              "action": {
+                "type": "object",
+                "description": "规则动作",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "动作类型",
+                    "enum": ["exit_rule", "continue", "set_output"]
+                  },
+                  "output": {
+                    "type": "string",
+                    "description": "输出值"
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "动作说明"
+                  }
+                }
+              },
+              "priority": {
+                "type": "integer",
+                "description": "规则优先级"
+              }
+            }
+          }
+        },
+        "sequence_evaluation_rules": {
+          "type": "array",
+          "description": "关系序列评价规则",
+          "items": {
+            "type": "object",
+            "required": ["rule_id", "condition", "score_assignment"],
+            "properties": {
+              "rule_id": {
+                "type": "string",
+                "description": "规则ID"
+              },
+              "name": {
+                "type": "string",
+                "description": "规则名称"
+              },
+              "condition": {
+                "type": "object",
+                "description": "序列条件",
+                "properties": {
+                  "sequence_pattern": {
+                    "type": "array",
+                    "description": "序列模式",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "event_type": {
+                          "type": "string",
+                          "description": "事件类型"
+                        },
+                        "required": {
+                          "type": "boolean",
+                          "description": "是否必须存在"
+                        },
+                        "order": {
+                          "type": "integer",
+                          "description": "在序列中的位置"
+                        }
+                      }
+                    }
+                  },
+                  "duration_constraints": {
+                    "type": "object",
+                    "description": "持续时间约束",
+                    "properties": {
+                      "min_days": {
+                        "type": "integer",
+                        "description": "最小天数"
+                      },
+                      "max_days": {
+                        "type": "integer",
+                        "description": "最大天数"
+                      },
+                      "duration_category": {
+                        "type": "string",
+                        "description": "时长分类",
+                        "enum": ["短", "中", "长"]
+                      }
+                    }
+                  },
+                  "state_requirements": {
+                    "type": "object",
+                    "description": "状态要求",
+                    "properties": {
+                      "must_include_states": {
+                        "type": "array",
+                        "description": "必须包含的状态",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "must_not_include_states": {
+                        "type": "array",
+                        "description": "不能包含的状态",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "score_assignment": {
+                "type": "object",
+                "description": "得分分配",
+                "properties": {
+                  "marriage_goal_level": {
+                    "type": "string",
+                    "description": "婚姻目的实现程度等级",
+                    "enum": ["M0", "M1", "M2", "M3"]
+                  },
+                  "score_components": {
+                    "type": "object",
+                    "description": "得分组件",
+                    "properties": {
+                      "registration": {
+                        "type": "integer",
+                        "description": "登记得分",
+                        "minimum": 0,
+                        "maximum": 10
+                      },
+                      "cohabitation": {
+                        "type": "integer",
+                        "description": "共同生活得分",
+                        "minimum": 0,
+                        "maximum": 10
+                      },
+                      "child": {
+                        "type": "integer",
+                        "description": "生育得分",
+                        "minimum": 0,
+                        "maximum": 10
+                      },
+                      "duration": {
+                        "type": "integer",
+                        "description": "持续时间得分",
+                        "minimum": 0,
+                        "maximum": 10
+                      }
+                    }
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "description": "评价说明"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "mapping_rules": {
+          "type": "array",
+          "description": "基础映射规则（从婚姻目的实现程度到返还层级）",
+          "items": {
+            "type": "object",
+            "required": ["rule_id", "condition", "output"],
+            "properties": {
+              "rule_id": {
+                "type": "string",
+                "description": "规则ID"
+              },
+              "name": {
+                "type": "string",
+                "description": "规则名称"
+              },
+              "condition": {
+                "type": "object",
+                "description": "映射条件",
+                "properties": {
+                  "marriage_goal_level": {
+                    "type": "string",
+                    "description": "婚姻目的实现程度",
+                    "enum": ["M0", "M1", "M2", "M3"]
+                  },
+                  "score_range": {
+                    "type": "object",
+                    "description": "得分范围",
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "description": "最小得分"
+                      },
+                      "max": {
+                        "type": "integer",
+                        "description": "最大得分"
+                      }
+                    }
+                  }
+                }
+              },
+              "output": {
+                "type": "object",
+                "description": "映射输出",
+                "properties": {
+                  "return_level": {
+                    "type": "string",
+                    "description": "返还层级",
+                    "enum": ["L0", "L1", "L2", "L3"]
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "层级描述"
+                  },
+                  "typical_return_range": {
+                    "type": "object",
+                    "description": "典型返还范围",
+                    "properties": {
+                      "min_percent": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "max_percent": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "correction_rules": {
+          "type": "array",
+          "description": "修正规则（过错因素、骗婚行为等）",
+          "items": {
+            "type": "object",
+            "required": ["rule_id", "condition", "adjustment"],
+            "properties": {
+              "rule_id": {
+                "type": "string",
+                "description": "规则ID"
+              },
+              "name": {
+                "type": "string",
+                "description": "规则名称"
+              },
+              "condition": {
+                "type": "object",
+                "description": "修正条件",
+                "properties": {
+                  "has_obvious_fault": {
+                    "type": "boolean",
+                    "description": "是否存在明显过错"
+                  },
+                  "has_fraud_like_behavior": {
+                    "type": "boolean",
+                    "description": "是否存在骗婚行为"
+                  },
+                  "special_property_form": {
+                    "type": "string",
+                    "description": "特殊财物形式",
+                    "enum": ["购房款", "购车款", "其他"]
+                  },
+                  "fault_party": {
+                    "type": "string",
+                    "description": "过错方",
+                    "enum": ["男方", "女方", "双方"]
+                  }
+                }
+              },
+              "adjustment": {
+                "type": "object",
+                "description": "调整规则",
+                "properties": {
+                  "adjustment_type": {
+                    "type": "string",
+                    "description": "调整类型",
+                    "enum": ["increase_return", "decrease_return", "change_level"]
+                  },
+                  "adjustment_amount": {
+                    "type": "integer",
+                    "description": "调整量（百分比或得分）"
+                  },
+                  "new_return_level": {
+                    "type": "string",
+                    "description": "新的返还层级（如适用）",
+                    "enum": ["L0", "L1", "L2", "L3"]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "调整理由"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

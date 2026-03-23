@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://legal-ai.org/schemas/relationship_sequence.json",
+  "title": "关系序列（Relationship Sequence）",
+  "description": "彩礼返还判断中的关系序列表示，用于描述婚姻关系从建立到破裂的过程。",
+  "type": "object",
+  "required": ["case_id", "events", "states", "metadata"],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "案件唯一标识符"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "案件元数据",
+      "required": ["created_at", "schema_version"],
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "序列创建时间"
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "Schema版本",
+          "default": "1.0.0"
+        },
+        "description": {
+          "type": "string",
+          "description": "案件简要描述"
+        },
+        "source_document": {
+          "type": "string",
+          "description": "来源文书信息"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "关系发展过程中的关键事件序列",
+      "items": {
+        "type": "object",
+        "required": ["event_id", "event_type", "timestamp", "description"],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "事件唯一标识符"
+          },
+          "event_type": {
+            "type": "string",
+            "description": "事件类型",
+            "enum": [
+              "订婚",
+              "给付彩礼",
+              "举办婚礼",
+              "登记结婚",
+              "开始共同生活",
+              "怀孕",
+              "生育",
+              "分居",
+              "起诉"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date",
+            "description": "事件发生日期（YYYY-MM-DD格式）"
+          },
+          "description": {
+            "type": "string",
+            "description": "事件详细描述"
+          },
+          "attributes": {
+            "type": "object",
+            "description": "事件附加属性",
+            "properties": {
+              "payment_amount": {
+                "type": "number",
+                "description": "彩礼金额（如适用）"
+              },
+              "payment_stage": {
+                "type": "string",
+                "description": "给付阶段",
+                "enum": ["订婚前后", "登记前", "共同生活后"]
+              },
+              "duration": {
+                "type": "string",
+                "description": "持续时间描述（短/中/长）"
+              },
+              "location": {
+                "type": "string",
+                "description": "事件发生地点"
+              }
+            }
+          }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "description": "关系状态序列",
+      "items": {
+        "type": "object",
+        "required": ["state_id", "state_type", "start_time", "end_time"],
+        "properties": {
+          "state_id": {
+            "type": "string",
+            "description": "状态唯一标识符"
+          },
+          "state_type": {
+            "type": "string",
+            "description": "关系状态类型",
+            "enum": [
+              "一般交往阶段",
+              "婚约形成阶段",
+              "婚姻启动阶段",
+              "共同生活阶段",
+              "婚育实现阶段",
+              "关系破裂阶段",
+              "纠纷诉讼阶段"
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "format": "date",
+            "description": "状态开始日期"
+          },
+          "end_time": {
+            "type": "string",
+            "format": "date",
+            "description": "状态结束日期"
+          },
+          "duration_days": {
+            "type": "integer",
+            "description": "状态持续天数"
+          },
+          "characteristics": {
+            "type": "object",
+            "description": "状态特征描述",
+            "properties": {
+              "cohabitation_duration": {
+                "type": "string",
+                "description": "共同生活时长分类",
+                "enum": ["短", "中", "长"]
+              },
+              "has_children": {
+                "type": "boolean",
+                "description": "是否有子女"
+              },
+              "relationship_quality": {
+                "type": "string",
+                "description": "关系质量描述",
+                "enum": ["良好", "一般", "紧张", "破裂"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "description": "关系序列的评价结果",
+      "properties": {
+        "marriage_goal_level": {
+          "type": "string",
+          "description": "婚姻目的实现程度",
+          "enum": ["M0", "M1", "M2", "M3"]
+        },
+        "return_level": {
+          "type": "string",
+          "description": "返还层级",
+          "enum": ["L0", "L1", "L2", "L3"]
+        },
+        "score_components": {
+          "type": "object",
+          "description": "评价得分组件",
+          "properties": {
+            "registration_score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "cohabitation_score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "child_score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "duration_score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "explanation": {
+          "type": "string",
+          "description": "评价说明"
+        }
+      }
+    }
+  }
+}
