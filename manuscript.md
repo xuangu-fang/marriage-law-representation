@@ -48,7 +48,7 @@
 需要特别指出的是，这一重建过程并不以“复原全部生活真实”为目标，而以“保留返还判断所需的最小充分结构”为目标。彩礼纠纷深嵌复杂的社会实践，任何单份裁判文书都不可能完整呈现关系发展的全部细节。若以后者为目标，重建就会陷入无穷尽的生活事实补充之中；若以前者为目标，则可以在保证说服力的同时维持表达的稳定性。也正因为如此，本文采用的并不是“最大化提取”原则，而是一种“最小充分重建”原则：只要某些事实足以支撑法院对婚姻目的实现程度的判断，它们就进入序列；若某些细节虽然可能增加叙事丰富性，但并不改变返还判断的核心结构，则不进入序列主体。
 从方法上看，这一步的意义在于把前文提出的社会序列视角真正转化为可操作的研究程序。前文所说的“法律筛选事实，序列组织事实”，在这一节中进一步具体化为：法律评价相关性决定哪些事实进入重建，顺序、时长和状态转变决定这些事实如何被组织为轨迹。到这里，关系序列已经不再只是一个抽象概念，而成为一种可以被逐案构造、逐案比较的中间表示。下一部分要做的，正是在这一基础上说明：一旦关系轨迹得以重建，彩礼返还判断如何进一步被表达为可计算、可执行的分层规则结构。
 
-图示为关系序列的结构示意（`events/states`），对应的数据模型字段参考 `relationship_sequence_schema.json`。
+图4-1 关系序列（`events/states`）结构示意（对应的数据模型字段参考 `relationship_sequence_schema.json`）。
 
 ```mermaid
 flowchart LR
@@ -80,6 +80,23 @@ flowchart LR
   classDef st fill:#f7f7ff,stroke:#555,stroke-width:1px;
 ```
 四、彩礼返还判断的计算机可读表示
+
+表4-0 符号与层级速查
+| 维度 | 符号 | 含义 |
+|---|---|---|
+| 关系完成程度 | `M0` | 婚姻目的未实现（未形成稳定共同生活，或登记后极短即破裂） |
+| 关系完成程度 | `M1` | 婚姻目的低度实现（登记/婚礼后有短暂推进，但不足以形成稳定共同体） |
+| 关系完成程度 | `M2` | 婚姻目的部分实现（共同生活持续一段时间，但仍较短/不稳定且较早破裂） |
+| 关系完成程度 | `M3` | 婚姻目的高度实现（长期共同生活并形成稳定家庭共同体，可能伴随怀孕/生育/抚育） |
+| 返还层级输出 | `L0` | 不予返还 |
+| 返还层级输出 | `L1` | 少量返还 |
+| 返还层级输出 | `L2` | 部分返还 |
+| 返还层级输出 | `L3` | 大比例或全部返还 |
+| 基础映射 | `M0→L3` | 婚姻目的越弱，返还层级越高 |
+| 基础映射 | `M1→L2` |  |
+| 基础映射 | `M2→L1` |  |
+| 基础映射 | `M3→L0` |  |
+
 （一）表示框架：规则边界与关系评价的分层结构
 前文已经说明，彩礼返还判断不能被理解为单层次的静态条件匹配。一方面，法院必须先判断涉案财物是否具有彩礼性质，案件是否进入返还规则；另一方面，即使案件已经进入返还规则，法院通常仍不会仅凭“已登记”或“未登记”这一单一事实直接作出结论，而会继续结合共同生活、怀孕、生育、关系持续时间以及破裂阶段等因素，对婚姻目的实现程度作进一步评价。也正因如此，本文在计算机可读表示上，不采用单一步骤的并列条件结构，而是将彩礼返还判断表达为“规则边界识别一关系完成程度评价一返还层级输出”的分层框架。
 这一框架的第一层，是规则边界识别。它所处理的不是返还幅度问题，而是案件是否进入彩礼返还规则的问题。具体而言，第一层需要回答两个前置问题：第一，涉案给付是否构成彩礼；第二，案件是否满足返还规则的法定入口。只有这两个问题均获得肯定回答，案件才进入第二层关系评价。若涉案给付本身不具有彩礼性质，例如仅属恋爱期间的一般赠与、日常消费性支出或者普通情感表达，则应直接退出彩礼返还规则。若涉案给付虽可认定为彩礼，但案件并不符合返还规则的法定入口，则原则上亦不进入后续的返还层级判断。
@@ -151,7 +168,7 @@ def dowry_return_judgment(case_facts):
     return final_output
 ```
 
-图示为三层规则的链路结构（`entry_rules` → `sequence_evaluation_rules` → `mapping_rules` → `correction_rules`），规则字段参考 `dowry_rules.json`。
+图4-2 三层规则链路结构（`entry_rules` → `sequence_evaluation_rules` → `mapping_rules` → `correction_rules`），规则字段参考 `dowry_rules.json`。
 
 ```mermaid
 flowchart TD
@@ -173,7 +190,7 @@ flowchart TD
 五、案例执行与示范
 前文提出的“规则边界识别一关系完成程度评价一返还层级输出”结构，若仅停留在抽象说明层面，仍不足以证明其具有可执行性。要说明这一方案不是概念上的整理，而是一套能够运行的规则表示，就必须将其放回真实案件之中，观察其能否完成从裁判文书到结构化判断的转换。也正因如此，本文在本部分选取若干具有代表性的真实案例，依次展示字段抽取、关系序列重建、规则执行与输出结果，并将模型输出与真实裁判结论进行对照。
 
-图示为案例执行的总体命中链路（从 `case_example*.json` 的输入到最终 `return_level`），用于对应下文三个案例的“字段抽取 → 规则命中 → 层级输出”。
+图5-1 案例执行总体命中链路（从 `case_example*.json` 的输入到最终 `return_level`），用于对应下文三个案例的“字段抽取 → 规则命中 → 层级输出”。
 
 ```mermaid
 flowchart TD
@@ -189,17 +206,18 @@ flowchart TD
 1. 案件基本事实
 双方于2024年3月初经相亲相识，见面后很快办理结婚登记。同日，男方向女方给付彩礼20万元。登记后双方仅共同相处十余天，女方随后以旅游为由离开，之后经男方多次催促，始终未返回共同生活，并明确表示双方感情基础薄弱、准备离婚。双方未生育子女，彩礼亦未实际用于共同家庭生活。后男方起诉请求离婚并返还彩礼。
 2. 字段抽取结果
-字段	取值
-is_bride_price	是
-marriage_registered	是
-cohabitation_exists	是
-cohabitation_duration	极短
-wedding_held	否
-pregnancy	否
-childbirth	否
-breakup_stage	登记后初期
-obvious_fault	否
-fraud_like_behavior	可疑，但非本案必要前提
+| 字段 | 取值 |
+|---|---|
+| `is_bride_price` | 是 |
+| `marriage_registered` | 是 |
+| `cohabitation_exists` | 是 |
+| `cohabitation_duration` | 极短 |
+| `wedding_held` | 否 |
+| `pregnancy` | 否 |
+| `childbirth` | 否 |
+| `breakup_stage` | 登记后初期 |
+| `obvious_fault` | 否 |
+| `fraud_like_behavior` | 可疑，但非本案必要前提 |
 
 3. 关系序列表达
 事件序列：
@@ -207,7 +225,7 @@ fraud_like_behavior	可疑，但非本案必要前提
 状态序列：
 一般交往阶段 → 婚姻启动阶段 → 共同生活阶段（极短）→ 关系破裂阶段 → 诉讼阶段
 
-图示为本案关系序列时间线（附录原始 JSON：`case_example_1.json`）。
+图5-2 案例一关系序列时间线（附录原始 JSON：`case_example_1.json`）。
 
 ```mermaid
 flowchart LR
@@ -224,7 +242,7 @@ flowchart LR
 ```
 4. 规则执行过程
 
-图示为规则命中过程与层级输出（entry_rules → sequence_evaluation_rules → mapping_rules → correction_rules；输入见附录原始 JSON：`case_example_1.json`，规则字段参考 `dowry_rules.json`）。
+图5-3 案例一规则命中过程与层级输出（`entry_rules → sequence_evaluation_rules → mapping_rules → correction_rules`；输入见附录原始 JSON：`case_example_1.json`，规则字段参考 `dowry_rules.json`）。
 
 ```mermaid
 flowchart TD
@@ -248,25 +266,26 @@ flowchart TD
 1. 案件基本事实
 双方于2020年7月确立恋爱关系，同年9月登记结婚。男方在结婚当月向女方转账80万元并注明“彩礼”，另转账26万元并注明“五金”。双方分别在不同城市工作生活，婚后未形成稳定共同居住安排，仅有短暂同居经历，并在筹备婚礼、拍婚纱照、共同旅游等过程中发生部分共同开销。婚姻关系存续不足三个月，后双方协议离婚。男方起诉请求返还106万元彩礼。
 2. 字段抽取结果
-字段	取值
-is_bride_price	是
-marriage_registered	是
-cohabitation_exists	是
-cohabitation_duration	短
-wedding_held	未完成
-pregnancy	否
-childbirth	否
-breakup_stage	登记后、稳定共同生活形成前
-obvious_fault	否
-fraud_like_behavior	否
-special_property_form	是，“五金”
+| 字段 | 取值 |
+|---|---|
+| `is_bride_price` | 是 |
+| `marriage_registered` | 是 |
+| `cohabitation_exists` | 是 |
+| `cohabitation_duration` | 短 |
+| `wedding_held` | 未完成 |
+| `pregnancy` | 否 |
+| `childbirth` | 否 |
+| `breakup_stage` | 登记后、稳定共同生活形成前 |
+| `obvious_fault` | 否 |
+| `fraud_like_behavior` | 否 |
+| `special_property_form` | 是，“五金” |
 3. 关系序列表达
 事件序列：
 恋爱 → 登记结婚 → 给付彩礼/五金 → 短暂同居 → 共同筹备婚礼 → 协议离婚 → 起诉
 状态序列：
 一般交往阶段 → 婚姻启动阶段 → 共同生活阶段（短）→ 关系破裂阶段 → 诉讼阶段
 
-图示为本案关系序列时间线（附录原始 JSON：`case_example.json`）。
+图5-4 案例二关系序列时间线（附录原始 JSON：`case_example.json`）。
 
 ```mermaid
 flowchart LR
@@ -285,7 +304,7 @@ flowchart LR
 ```
 4. 规则执行过程
 
-图示为规则命中过程与层级输出（entry_rules → sequence_evaluation_rules → mapping_rules → correction_rules；输入见附录原始 JSON：`case_example.json`，规则字段参考 `dowry_rules.json`）。
+图5-5 案例二规则命中过程与层级输出（`entry_rules → sequence_evaluation_rules → mapping_rules → correction_rules`；输入见附录原始 JSON：`case_example.json`，规则字段参考 `dowry_rules.json`）。
 
 ```mermaid
 flowchart TD
@@ -309,17 +328,18 @@ flowchart TD
 1. 案件基本事实
 双方经人介绍相识后，为缔结婚姻，男方向女方给付彩礼20万元。后双方按照习俗举办婚礼，并开始共同生活。共同生活期间，女方生育一女。双方虽一直未办理结婚登记，但共同生活持续数年，彩礼亦已部分用于家庭日常支出。后双方因家庭琐事分手，男方起诉请求返还彩礼20万元。
 2. 字段抽取结果
-字段	取值
-is_bride_price	是
-marriage_registered	否
-cohabitation_exists	是
-cohabitation_duration	长
-wedding_held	是
-pregnancy	是
-childbirth	是
-breakup_stage	长期共同生活并形成家庭后
-obvious_fault	无法明确认定
-fraud_like_behavior	否
+| 字段 | 取值 |
+|---|---|
+| `is_bride_price` | 是 |
+| `marriage_registered` | 否 |
+| `cohabitation_exists` | 是 |
+| `cohabitation_duration` | 长 |
+| `wedding_held` | 是 |
+| `pregnancy` | 是 |
+| `childbirth` | 是 |
+| `breakup_stage` | 长期共同生活并形成家庭后 |
+| `obvious_fault` | 无法明确认定 |
+| `fraud_like_behavior` | 否 |
 
 3. 关系序列表达
 事件序列：
@@ -327,7 +347,7 @@ fraud_like_behavior	否
 状态序列：
 一般交往阶段 → 婚约形成阶段 → 婚姻启动阶段 → 共同生活阶段 → 婚育实现阶段 → 关系破裂阶段 → 诉讼阶段
 
-图示为本案关系序列时间线（附录原始 JSON：`case_example_3.json`）。
+图5-6 案例三关系序列时间线（附录原始 JSON：`case_example_3.json`）。
 
 ```mermaid
 flowchart LR
@@ -346,7 +366,7 @@ flowchart LR
 ```
 4. 规则执行过程
 
-图示为规则命中过程与层级输出（entry_rules → sequence_evaluation_rules → mapping_rules → correction_rules；输入见附录原始 JSON：`case_example_3.json`，规则字段参考 `dowry_rules.json`）。
+图5-7 案例三规则命中过程与层级输出（`entry_rules → sequence_evaluation_rules → mapping_rules → correction_rules`；输入见附录原始 JSON：`case_example_3.json`，规则字段参考 `dowry_rules.json`）。
 
 ```mermaid
 flowchart TD
@@ -386,4 +406,11 @@ flowchart TD
 其次，从方法层面看，本文的真正创新并不只是提出 M0-M3 或 L0-L3 这样的层级，而是在裁判文书与规则输出之间引入“关系序列”这一中间表示。对于那些不仅依赖静态条件、而是高度依赖关系过程和阶段变化的法律判断任务，这种方法同样具有借鉴意义。例如，某些婚姻家庭案件中的扶养、补偿、责任分担问题，或者其他民事案件中涉及关系持续时间、行为先后顺序和状态变化的判断任务，都可能需要类似的中间表示层。也就是说，本文的泛化价值不仅在于“彩礼返还可以这样表示”，更在于“某些过程性法律判断也可以通过关系序列进行结构化表达”。
 最后，也应当看到，泛化并不意味着简单复制。本文方案之所以能够成立，是因为彩礼返还判断本身具有较为稳定的规范边界和较为集中的过程评价因素。若将这一方案扩展到其他法律任务，仍然需要回到具体任务本身，重新识别其关键事件、状态空间和评价节点。换言之，本文所能推广的，是一种分层表达与中间表示的方法，而不是一套可以不加修改地直接套用于一切法律任务的固定模板。
 总体而言，本文提出的彩礼返还判断表示方案，已经具备了原型意义上的执行与验证条件。它能够以较为清晰的输入结构、关系序列与分层规则，完成对典型案件的结构化回放，并在输出方向上与真实裁判保持基本一致。同时，本文也明确承认，该方案仍受制于文书事实可识别性、比例输出粗粒度、修正规则尚待细化以及边界案件层级不稳等限制。也正是在这一意义上，本文的工作不是终局性的自动裁判模型，而是一种面向可执行、可验证和可进一步扩展的规则表示原型。
+
+附录A：机器可读 JSON 原始文件清单
+- `relationship_sequence_schema.json`：关系序列（`events/states/evaluation`）的输入输出模型 Schema
+- `dowry_rules.json`：三层规则集定义（规则进入判断 / 序列评价 / 映射 / 修正）
+- `case_example.json`：案例二的输入与执行日志（展示 `M1 -> L2` 的规则命中过程）
+- `case_example_1.json`：案例一的输入与执行日志（展示 `M0 -> L3` 的规则命中过程）
+- `case_example_3.json`：案例三的输入与执行日志（展示 `M3 -> L0` 的规则命中过程）
 
