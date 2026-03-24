@@ -1,0 +1,24 @@
+{
+  "case_id": "CASE_M2M3_004",
+  "entry_judgment": {
+    "is_bride_price": true,
+    "legal_entry": true,
+    "legal_entry_reason": "未办理结婚登记"
+  },
+  "sequence_evaluation": {
+    "completion_level": "M3",
+    "reason": "长期共同生活并生育子女，已形成稳定家庭共同体"
+  },
+  "mapping_output": {
+    "base_return_level": "L0",
+    "mapping_rule": "M3 -> L0"
+  },
+  "correction": {
+    "correction_applied": false,
+    "correction_reason": null
+  },
+  "final_output": {
+    "return_level": "L0",
+    "return_description": "不予返还"
+  }
+}

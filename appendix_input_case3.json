@@ -1,0 +1,22 @@
+{
+  "case_id": "CASE_M2M3_004",
+  "source": "最高人民法院第三批涉彩礼纠纷典型案例（王某诉孙某）",
+  "input_fields": {
+    "is_bride_price": true,
+    "payment_amount": 200000,
+    "payment_amount_level": "高",
+    "payment_stage": "订婚前后",
+    "marriage_registered": false,
+    "cohabitation_exists": true,
+    "cohabitation_duration": "长",
+    "engagement": true,
+    "wedding_held": true,
+    "pregnancy": true,
+    "childbirth": true,
+    "separation": true,
+    "breakup_stage": "长期共同生活并形成家庭后",
+    "litigation_started": true,
+    "obvious_fault": false,
+    "fraud_like_behavior": false
+  }
+}

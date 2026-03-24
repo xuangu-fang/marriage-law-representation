@@ -1,0 +1,74 @@
+{
+  "case_id": "CASE_M2M3_004",
+  "events": [
+    {
+      "event_type": "给付彩礼",
+      "timestamp": "2018-01-15",
+      "description": "男方向女方给付彩礼20万元"
+    },
+    {
+      "event_type": "举办婚礼",
+      "timestamp": "2018-02-20",
+      "description": "双方按习俗举办婚礼"
+    },
+    {
+      "event_type": "开始共同生活",
+      "timestamp": "2018-02-21",
+      "description": "双方开始同居共同生活"
+    },
+    {
+      "event_type": "生育",
+      "timestamp": "2019-06-01",
+      "description": "共同生活期间生育子女"
+    },
+    {
+      "event_type": "分居",
+      "timestamp": "2022-03-15",
+      "description": "后续关系破裂并分开生活"
+    },
+    {
+      "event_type": "起诉",
+      "timestamp": "2022-06-01",
+      "description": "男方起诉请求返还彩礼"
+    }
+  ],
+  "states": [
+    {
+      "state_type": "婚约形成阶段",
+      "start_time": "2018-01-15",
+      "end_time": "2018-02-19",
+      "duration_days": 36
+    },
+    {
+      "state_type": "婚姻启动阶段",
+      "start_time": "2018-02-20",
+      "end_time": "2018-02-21",
+      "duration_days": 2
+    },
+    {
+      "state_type": "共同生活阶段",
+      "start_time": "2018-02-21",
+      "end_time": "2018-12-31",
+      "duration_days": 315,
+      "cohabitation_duration": "长"
+    },
+    {
+      "state_type": "婚育经历阶段",
+      "start_time": "2019-01-01",
+      "end_time": "2022-03-14",
+      "duration_days": 1168
+    },
+    {
+      "state_type": "关系破裂阶段",
+      "start_time": "2022-03-15",
+      "end_time": "2022-05-31",
+      "duration_days": 78
+    },
+    {
+      "state_type": "纠纷诉讼阶段",
+      "start_time": "2022-06-01",
+      "end_time": null,
+      "duration_days": null
+    }
+  ]
+}
